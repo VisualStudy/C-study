@@ -156,6 +156,9 @@
     <ClCompile Include="linear_queue.c">
       <Filter>linear_data_structure</Filter>
     </ClCompile>
+    <ClCompile Include="binary_tree.c">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="power_recursion.c">
