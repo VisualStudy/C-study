@@ -8,6 +8,36 @@ typedef struct TreeNode
     struct TreeNode *right;
 } TreeNode;
 
+preorder(TreeNode* root)
+{
+    if (root != NULL)
+    {
+        printf("[%d]", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+inorder(TreeNode* root)
+{
+    if(root != NULL)
+    {
+    inorder(root->left);
+    printf("[%d]", root->data);
+    inorder(root->right);
+    }
+}
+
+postorder(TreeNode* root)
+{
+    if(root != NULL)
+    {
+    postorder(root->left);
+    postorder(root->right);
+    printf("[%d]", root->data);
+    }
+}
+
 int main(void)
 {
     TreeNode n4 = { 40, NULL, NULL };
@@ -17,11 +47,24 @@ int main(void)
     TreeNode n2 = { 20, &n4, &n5 };
     TreeNode n1 = {15, &n2, &n3};
 
+    TreeNode *root = &n1;
     /* 트리 구성
           15
        20     8
      40 30      50
     */
+
+    printf("This is preorder =");
+    preorder(root);
+    printf("\n");
+
+    printf("This is inorder =");
+    inorder(root);
+    printf("\n");
+
+    printf("This is postorder =");
+    postorder(root);
+    printf("\n");
 
     return 0;
 }
